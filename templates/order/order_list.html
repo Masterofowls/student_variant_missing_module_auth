@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+<h1>Мои заказы</h1>
+
+{% if orders %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Дата</th>
+        <th>Статус</th>
+        <th>Сумма</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>#{{ order.pk }}</td>
+        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+        <td>
+          <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+        </td>
+        <td>{{ order.total }} ₽</td>
+        <td>
+          <a href="{% url 'order:order_detail' order.pk %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>У вас пока нет заказов. <a href="{% url 'products:product_list' %}">Перейти в каталог</a></p>
+{% endif %}
+{% endblock %}
